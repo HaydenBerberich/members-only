@@ -16,23 +16,27 @@
         <a href="/add-admin">Add Admin</a>
         <a href="/add-message">Add Message</a>
         <h2>Messages</h2>
-        <% messages.forEach(message => { 
-           const user = users.find(user => user.id === message.user_id) 
-        %>
-            <h3><%= message.title %> by <%= user.first_name %> <%= user.last_name %> at <%= message.timestamp %></h3>
-            <p><%= message.text %></p>
-            <form action="/delete-message/<%= message.id %>" method="POST">
-                <button type="submit">Delete</button>
-            </form>
-        <% }) %>
+        <% if (currentUser.membership_status) { %>
+            <% messages.forEach(message => { 
+               const user = users.find(user => user.id === message.user_id) 
+            %>
+                <h3><%= message.title %> by <%= user.first_name %> <%= user.last_name %> at <%= message.timestamp %></h3>
+                <p><%= message.text %></p>
+                <% if (user.is_admin) { %>
+                    <form action="/delete-message/<%= message.id %>" method="POST">
+                        <button type="submit">Delete</button>
+                    </form>
+                <% } %>
+            <% }) %>
+        <% } else { %>
+            <% messages.forEach(message => { %>
+                <h3>Message</h3>
+                <p><%= message.text %></p>
+            <% }) %>
+        <% } %>
     <% } else { %>
         <a href="/sign-up">Sign Up</a>
         <a href="/login">Login</a>
-        <h2>Messages</h2>
-        <% messages.forEach(message => { %>
-            <h3>Message</h3>
-            <p><%= message.text %></p>
-        <% }) %>
     <% } %>
 </body>
 </html>
