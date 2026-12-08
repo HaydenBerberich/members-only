@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Message Board</h1>
+    <% if (currentUser) { %>
+        <p>Welcome, <%= currentUser.first_name %></p>
+        <form action="/logout" method="POST">
+            <button type="submit">Log Out</button>
+        </form>
+        <a href="/join-club">Join Club</a>
+        <a href="/add-admin">Add Admin</a>
+        <a href="/add-message">Add Message</a>
+        <h2>Messages</h2>
+        <% messages.forEach(message => { 
+           const user = users.find(user => user.id === message.user_id) 
+        %>
+            <h3><%= message.title %> by <%= user.first_name %> <%= user.last_name %> at <%= message.timestamp %></h3>
+            <p><%= message.text %></p>
+            <form action="/delete-message/<%= message.id %>" method="POST">
+                <button type="submit">Delete</button>
+            </form>
+        <% }) %>
+    <% } else { %>
+        <a href="/sign-up">Sign Up</a>
+        <a href="/login">Login</a>
+        <h2>Messages</h2>
+        <% messages.forEach(message => { %>
+            <h3>Message</h3>
+            <p><%= message.text %></p>
+        <% }) %>
+    <% } %>
+</body>
+</html>

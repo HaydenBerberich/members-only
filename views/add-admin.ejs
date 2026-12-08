@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Add Admin</h1>
+    <form action="/add-admin" method="POST">
+        <label for="clubPassword">Club Password:</label>
+        <input type="password" name="clubPassword" id="clubPassword">
+        <button type="submit">Submit</button>
+    </form>
+    <% if (error) { %>
+        <p><%= error %></p>
+    <% } %>
+</body>
+</html>
