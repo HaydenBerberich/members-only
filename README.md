@@ -2,13 +2,11 @@
 
 A small clubhouse message board built with **Node.js, Express, PostgreSQL, EJS, and Passport**. Users can create accounts, log in, join the club with a passcode, post messages, and access admin functionality.
 
-## Live Demo
+## Demo Access
 
-[Open the deployed application](#)
+**Deployed app club passcode:** `Password123`
 
-**Demo club passcode:** `Password123`
-
-Use this passcode on the deployed application to join the club. It is a shared demo passcode, not a user account password.
+Use this shared passcode to join the club in the deployed application. It is not a user account password.
 
 ## Features
 
